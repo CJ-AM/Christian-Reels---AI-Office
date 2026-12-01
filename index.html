@@ -107,7 +107,7 @@
   </div>
 
   <script>
-    window.onload = () => {
+    window.onload = function() {
       const k = localStorage.getItem('stand_key');
       if (k) {
         document.getElementById('api-key-input').value = k;
@@ -141,8 +141,8 @@
         body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message || 'API Error');
-      return data.candidates.content.parts.text;
+      if (!res.ok) throw new Error(data.error ? data.error.message : 'API Error');
+      return data.candidates[0].content.parts[0].text;
     }
 
     async function runBots() {
@@ -152,7 +152,7 @@
       err.style.display = 'none';
 
       if (!key) {
-        err.textContent = 'Please paste your AIza... API key at the top right first.';
+        err.textContent = 'Please paste your AIza... API key at the top right and click Save Key first.';
         err.style.display = 'block';
         return;
       }
@@ -175,4 +175,3 @@
         setBot('A', 'Verified', '100% Scripture verified.', 'done');
 
         setBot('N', 'Designing...', 'Creating 9:16 peaceful visual scenes...', 'working');
-return data.candidates[0].content.parts[0].text;
