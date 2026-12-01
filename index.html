@@ -142,7 +142,7 @@
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ? data.error.message : 'API Error');
-      return data.candidates[0].content.parts[0].text;
+      return data.candidates.at(0).content.parts.at(0).text;
     }
 
     async function runBots() {
