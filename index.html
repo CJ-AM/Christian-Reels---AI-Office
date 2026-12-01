@@ -1,1 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S.T.A.N.D. AI Office — 24/7 Ministry Studio</title>
+  <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+
+  <!-- Top Navbar -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-10">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-xl font-bold tracking-wide text-amber-400">S.T.A.N.D. AI OFFICE</h1>
+        <p class="text-xs text-slate-400">24/7 Automated Bible & Encouragement Reels Studio</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="office-mode-badge" class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+          ● 24/7 Engine: Active
+        </span>
+        <button onclick="toggleAutoPilot()" id="autopilot-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950 hover:bg-amber-400 transition">
+          Mode: Human Approval
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+
+    <!-- Command Bar: Trigger New Reel -->
+    <section class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+      <h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-3">Assign New Ministry Theme to S.T.A.N.D.</h2>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input id="theme-input" type="text" placeholder="e.g., Feeling overwhelmed with anxiety, Finding hope in grief, Who is Jesus..."
+          class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+        <button onclick="runStandPipeline()" id="run-btn"
+          class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-6 py-2.5 rounded-lg text-sm transition cursor-pointer">
+          Dispatch Team
+        </button>
+      </div>
+    </section>
+
+    <!-- The 5 S.T.A.N.D. Desks -->
+    <section>
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider">Live Office Floor (5 Agents)</h2>
+        <span class="text-xs text-slate-500">Pipeline: S → T → A → N → D</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- S: Samuel -->
+        <div id="desk-S" class="bg-slate-900 border border-slate-800 rounded-xl p-4 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center">S</span>
+            <span id="status-S" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">Standby</span>
+          </div>
+          <h3 class="font-bold text-white">Samuel</h3>
+          <p class="text-xs text-amber-400/90 mb-2">Scripture Scout</p>
+          <p id="task-S" class="text-xs text-slate-400 leading-relaxed">Waiting for topic to match verified Scripture.</p>
+        </div>
+
+        <!-- T: Tertius -->
+        <div id="desk-T" class="bg-slate-900 border border-slate-800 rounded-xl p-4 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center">T</span>
+            <span id="status-T" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">Standby</span>
+          </div>
+          <h3 class="font-bold text-white">Tertius</h3>
+          <p class="text-xs text-amber-400/90 mb-2">Pastoral Teller</p>
+          <p id="task-T" class="text-xs text-slate-400 leading-relaxed">Ready to write compassionate 40s voiceover script.</p>
+        </div>
+
+        <!-- A: Apollos -->
+        <div id="desk-A" class="bg-slate-900 border border-slate-800 rounded-xl p-4 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center">A</span>
+            <span id="status-A" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">Standby</span>
+          </div>
+          <h3 class="font-bold text-white">Apollos</h3>
+          <p class="text-xs text-amber-400/90 mb-2">Scripture Auditor</p>
+          <p id="task-A" class="text-xs text-slate-400 leading-relaxed">Guards word-for-word Bible accuracy & context.</p>
+        </div>
+
+        <!-- N: Noah -->
+        <div id="desk-N" class="bg-slate-900 border border-slate-800 rounded-xl p-4 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center">N</span>
+            <span id="status-N" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">Standby</span>
+          </div>
+          <h3 class="font-bold text-white">Noah</h3>
+          <p class="text-xs text-amber-400/90 mb-2">Visual Navigator</p>
+          <p id="task-N" class="text-xs text-slate-400 leading-relaxed">Builds 9:16 peaceful scenes, voice & captions.</p>
+        </div>
+
+        <!-- D: David -->
+        <div id="desk-D" class="bg-slate-900 border border-slate-800 rounded-xl p-4 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center">D</span>
+            <span id="status-D" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">Standby</span>
+          </div>
+          <h3 class="font-bold text-white">David</h3>
+          <p class="text-xs text-amber-400/90 mb-2">Community Distributor</p>
+          <p id="task-D" class="text-xs text-slate-400 leading-relaxed">Prepares prayer caption & schedules social post.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Grid: Approval Queue & Prayer Wall -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- Ready-to-Post Queue (2 columns) -->
+      <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider">Reels Production Queue</h2>
+          <span id="queue-count" class="text-xs text-amber-400 font-medium">1 Ready</span>
+        </div>
+
+        <div id="queue-list" class="space-y-4">
+          <!-- Sample Preloaded Item -->
+          <div class="bg-slate-950 border border-slate-800 rounded-lg p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-semibold text-emerald-400">✓ Verified by Apollos (ESV)</span>
+                <h3 class="font-bold text-white text-sm mt-0.5">Theme: Peace in Heavy Distress — Matthew 11:28</h3>
+              </div>
+              <button onclick="publishItem(this)" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold rounded text-xs transition">
+                Approve & Post Now
+              </button>
+            </div>
+            <p class="text-xs text-slate-300 bg-slate-900 p-3 rounded border border-slate-800 italic">
+              "If your chest feels heavy right now, stop scrolling for 10 seconds. Jesus said in Matthew 11:28, 'Come to me, all who labor and are heavy laden, and I will give you rest.' You don't have to carry this alone tonight. Lord, bring peace to whoever is watching this right now. Amen."
+            </p>
+            <div class="flex items-center justify-between text-[11px] text-slate-400">
+              <span>Targets: Instagram Reels • YouTube Shorts • TikTok</span>
+              <span>Pinned Prayer Ready</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prayer Request Wall (1 column) -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+        <div>
+          <h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-1">Community Prayer Wall</h2>
+          <p class="text-xs text-slate-400 mb-4">Collected by David from Reel comments</p>
+          <div id="prayer-list" class="space-y-3">
+            <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
+              <p class="text-xs text-slate-200">"Please pray for my mother's healing in the hospital tonight."</p>
+              <div class="flex items-center justify-between mt-2">
+                <span class="text-[10px] text-slate-500">Instagram Reels • 12m ago</span>
+                <button onclick="markPrayed(this)" class="text-[11px] text-amber-400 hover:underline">Mark Prayed ✓</button>
+              </div>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
+              <p class="text-xs text-slate-200">"I've been struggling with anxiety and feeling far from God."</p>
+              <div class="flex items-center justify-between mt-2">
+                <span class="text-[10px] text-slate-500">YouTube Shorts • 1h ago</span>
+                <button onclick="markPrayed(this)" class="text-[11px] text-amber-400 hover:underline">Mark Prayed ✓</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    let autoPilot = false;
+
+    function toggleAutoPilot() {
+      autoPilot = !autoPilot;
+      const btn = document.getElementById('autopilot-btn');
+      btn.textContent = autoPilot ? 'Mode: 24/7 Auto-Post' : 'Mode: Human Approval';
+      btn.className = autoPilot
 
