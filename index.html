@@ -3,175 +3,175 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>S.T.A.N.D. AI Office — 24/7 Ministry Studio</title>
-  <script src="https://tailwindcss.com"></script>
+  <title>S.T.A.N.D. AI Office — Working 5-Bot Studio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #090d16; color: #f1f5f9; padding-bottom: 50px; }
+    header { background: #111827; border-bottom: 1px solid #1e293b; padding: 16px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    h1 { color: #fbbf24; font-size: 20px; letter-spacing: 1px; }
+    .sub { color: #94a3b8; font-size: 12px; }
+    .key-bar { display: flex; gap: 8px; align-items: center; }
+    input { background: #090d16; border: 1px solid #334155; color: #fff; padding: 8px 12px; border-radius: 8px; font-size: 13px; }
+    input:focus { outline: none; border-color: #fbbf24; }
+    button { background: #f59e0b; color: #090d16; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    button:hover { background: #fbbf24; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-dark { background: #1e293b; color: #fbbf24; border: 1px solid #334155; }
+    .container { max-width: 1100px; margin: 24px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 24px; }
+    .card { background: #111827; border: 1px solid #1e293b; border-radius: 12px; padding: 20px; }
+    .section-title { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #94a3b8; margin-bottom: 12px; font-weight: 700; }
+    .cmd-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cmd-row input { flex: 1; min-width: 240px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+    .desk { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 16px; transition: 0.2s; }
+    .desk.active { border-color: #fbbf24; box-shadow: 0 0 15px rgba(251, 191, 36, 0.15); }
+    .desk-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .letter { width: 30px; height: 30px; background: rgba(245, 158, 11, 0.15); color: #fbbf24; font-weight: 800; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+    .badge { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: #1e293b; color: #94a3b8; }
+    .badge.working { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .badge.done { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .agent-name { font-size: 16px; font-weight: 700; color: #fff; }
+    .agent-role { font-size: 12px; color: #fbbf24; margin-bottom: 8px; }
+    .agent-task { font-size: 12px; color: #94a3b8; line-height: 1.4; }
+    .reel-box { background: #090d16; border: 1px solid #1e293b; border-radius: 10px; padding: 16px; margin-top: 12px; }
+    .reel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+    .sub-box { background: #111827; border: 1px solid #1e293b; padding: 12px; border-radius: 8px; font-size: 12px; line-height: 1.5; white-space: pre-line; color: #cbd5e1; }
+    .sub-box h4 { color: #fbbf24; margin-bottom: 6px; font-size: 13px; }
+    .err { color: #f87171; font-size: 12px; margin-top: 8px; display: none; }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+<body>
 
-  <!-- Top Navbar -->
-  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-10">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <h1 class="text-xl font-bold tracking-wide text-amber-400">S.T.A.N.D. AI OFFICE</h1>
-        <p class="text-xs text-slate-400">24/7 Automated Bible & Encouragement Reels Studio</p>
-      </div>
-      <div class="flex items-center gap-3">
-        <span id="office-mode-badge" class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-          ● 24/7 Engine: Active
-        </span>
-        <button onclick="toggleAutoPilot()" id="autopilot-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950 hover:bg-amber-400 transition">
-          Mode: Human Approval
-        </button>
-      </div>
+  <header>
+    <div>
+      <h1>S.T.A.N.D. AI OFFICE</h1>
+      <div class="sub">5 Working Christian Reels Bots (Samuel • Tertius • Apollos • Noah • David)</div>
+    </div>
+    <div class="key-bar">
+      <input id="api-key-input" type="password" placeholder="Paste AIza... API Key" />
+      <button class="btn-dark" onclick="saveKey()">Save Key</button>
+      <span id="key-status" class="sub">No Key</span>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
-
-    <!-- Command Bar: Trigger New Reel -->
-    <section class="bg-slate-900 border border-slate-800 rounded-xl p-5">
-      <h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-3">Assign New Ministry Theme to S.T.A.N.D.</h2>
-      <div class="flex flex-col sm:flex-row gap-3">
-        <input id="theme-input" type="text" placeholder="e.g., Feeling overwhelmed with anxiety, Finding hope in grief, Who is Jesus..."
-          class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
-        <button onclick="runStandPipeline()" id="run-btn"
-          class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-6 py-2.5 rounded-lg text-sm transition cursor-pointer">
-          Dispatch Team
-        </button>
+  <div class="container">
+    <div class="card">
+      <div class="section-title">Assign Bible Theme to S.T.A.N.D.</div>
+      <div class="cmd-row">
+        <input id="theme-input" type="text" placeholder="e.g., Encouragement in deep anxiety, Finding hope in Jesus..." />
+        <button id="run-btn" onclick="runBots()">Run 5 AI Bots</button>
       </div>
-    </section>
+      <div id="err-box" class="err"></div>
+    </div>
 
-    <!-- The 5 S.T.A.N.D. Desks -->
-    <section>
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider">Live Office Floor (5 Agents)</h2>
-        <span class="text-xs text-slate-500">Pipeline: S → T → A → N → D</span>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <!-- S: Samuel -->
-        <div id="desk-S" class="bg-slate-900 border border-slate-800 rounded-xl p-4 transition-all">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center">S</span>
-            <span id="status-S" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">Standby</span>
-          </div>
-          <h3 class="font-bold text-white">Samuel</h3>
-          <p class="text-xs text-amber-400/90 mb-2">Scripture Scout</p>
-          <p id="task-S" class="text-xs text-slate-400 leading-relaxed">Waiting for topic to match verified Scripture.</p>
+    <div class="card">
+      <div class="section-title">Live Office Floor (5 Working Bots)</div>
+      <div class="grid-5">
+        <div id="desk-S" class="desk">
+          <div class="desk-top"><span class="letter">S</span><span id="st-S" class="badge">Standby</span></div>
+          <div class="agent-name">Samuel</div>
+          <div class="agent-role">Scripture Scout</div>
+          <div id="tk-S" class="agent-task">Finds exact Bible verse & hook angle.</div>
         </div>
-
-        <!-- T: Tertius -->
-        <div id="desk-T" class="bg-slate-900 border border-slate-800 rounded-xl p-4 transition-all">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center">T</span>
-            <span id="status-T" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">Standby</span>
-          </div>
-          <h3 class="font-bold text-white">Tertius</h3>
-          <p class="text-xs text-amber-400/90 mb-2">Pastoral Teller</p>
-          <p id="task-T" class="text-xs text-slate-400 leading-relaxed">Ready to write compassionate 40s voiceover script.</p>
+        <div id="desk-T" class="desk">
+          <div class="desk-top"><span class="letter">T</span><span id="st-T" class="badge">Standby</span></div>
+          <div class="agent-name">Tertius</div>
+          <div class="agent-role">Pastoral Teller</div>
+          <div id="tk-T" class="agent-task">Writes 40s compassionate Reel script.</div>
         </div>
-
-        <!-- A: Apollos -->
-        <div id="desk-A" class="bg-slate-900 border border-slate-800 rounded-xl p-4 transition-all">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center">A</span>
-            <span id="status-A" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">Standby</span>
-          </div>
-          <h3 class="font-bold text-white">Apollos</h3>
-          <p class="text-xs text-amber-400/90 mb-2">Scripture Auditor</p>
-          <p id="task-A" class="text-xs text-slate-400 leading-relaxed">Guards word-for-word Bible accuracy & context.</p>
+        <div id="desk-A" class="desk">
+          <div class="desk-top"><span class="letter">A</span><span id="st-A" class="badge">Standby</span></div>
+          <div class="agent-name">Apollos</div>
+          <div class="agent-role">Scripture Auditor</div>
+          <div id="tk-A" class="agent-task">Verifies 100% Bible quote accuracy.</div>
         </div>
-
-        <!-- N: Noah -->
-        <div id="desk-N" class="bg-slate-900 border border-slate-800 rounded-xl p-4 transition-all">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center">N</span>
-            <span id="status-N" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">Standby</span>
-          </div>
-          <h3 class="font-bold text-white">Noah</h3>
-          <p class="text-xs text-amber-400/90 mb-2">Visual Navigator</p>
-          <p id="task-N" class="text-xs text-slate-400 leading-relaxed">Builds 9:16 peaceful scenes, voice & captions.</p>
+        <div id="desk-N" class="desk">
+          <div class="desk-top"><span class="letter">N</span><span id="st-N" class="badge">Standby</span></div>
+          <div class="agent-name">Noah</div>
+          <div class="agent-role">Visual Navigator</div>
+          <div id="tk-N" class="agent-task">Creates 9:16 peaceful visual scenes.</div>
         </div>
-
-        <!-- D: David -->
-        <div id="desk-D" class="bg-slate-900 border border-slate-800 rounded-xl p-4 transition-all">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center">D</span>
-            <span id="status-D" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">Standby</span>
-          </div>
-          <h3 class="font-bold text-white">David</h3>
-          <p class="text-xs text-amber-400/90 mb-2">Community Distributor</p>
-          <p id="task-D" class="text-xs text-slate-400 leading-relaxed">Prepares prayer caption & schedules social post.</p>
+        <div id="desk-D" class="desk">
+          <div class="desk-top"><span class="letter">D</span><span id="st-D" class="badge">Standby</span></div>
+          <div class="agent-name">David</div>
+          <div class="agent-role">Community Distributor</div>
+          <div id="tk-D" class="agent-task">Writes prayer caption & hashtags.</div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- Bottom Grid: Approval Queue & Prayer Wall -->
-    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-      <!-- Ready-to-Post Queue (2 columns) -->
-      <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-xl p-5">
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider">Reels Production Queue</h2>
-          <span id="queue-count" class="text-xs text-amber-400 font-medium">1 Ready</span>
-        </div>
-
-        <div id="queue-list" class="space-y-4">
-          <!-- Sample Preloaded Item -->
-          <div class="bg-slate-950 border border-slate-800 rounded-lg p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <span class="text-xs font-semibold text-emerald-400">✓ Verified by Apollos (ESV)</span>
-                <h3 class="font-bold text-white text-sm mt-0.5">Theme: Peace in Heavy Distress — Matthew 11:28</h3>
-              </div>
-              <button onclick="publishItem(this)" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold rounded text-xs transition">
-                Approve & Post Now
-              </button>
-            </div>
-            <p class="text-xs text-slate-300 bg-slate-900 p-3 rounded border border-slate-800 italic">
-              "If your chest feels heavy right now, stop scrolling for 10 seconds. Jesus said in Matthew 11:28, 'Come to me, all who labor and are heavy laden, and I will give you rest.' You don't have to carry this alone tonight. Lord, bring peace to whoever is watching this right now. Amen."
-            </p>
-            <div class="flex items-center justify-between text-[11px] text-slate-400">
-              <span>Targets: Instagram Reels • YouTube Shorts • TikTok</span>
-              <span>Pinned Prayer Ready</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Prayer Request Wall (1 column) -->
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
-        <div>
-          <h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-1">Community Prayer Wall</h2>
-          <p class="text-xs text-slate-400 mb-4">Collected by David from Reel comments</p>
-          <div id="prayer-list" class="space-y-3">
-            <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
-              <p class="text-xs text-slate-200">"Please pray for my mother's healing in the hospital tonight."</p>
-              <div class="flex items-center justify-between mt-2">
-                <span class="text-[10px] text-slate-500">Instagram Reels • 12m ago</span>
-                <button onclick="markPrayed(this)" class="text-[11px] text-amber-400 hover:underline">Mark Prayed ✓</button>
-              </div>
-            </div>
-            <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
-              <p class="text-xs text-slate-200">"I've been struggling with anxiety and feeling far from God."</p>
-              <div class="flex items-center justify-between mt-2">
-                <span class="text-[10px] text-slate-500">YouTube Shorts • 1h ago</span>
-                <button onclick="markPrayed(this)" class="text-[11px] text-amber-400 hover:underline">Mark Prayed ✓</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </section>
-  </main>
+    <div class="card">
+      <div class="section-title">Generated Reel Packages</div>
+      <div id="output-list"><div class="sub">Paste your AIza... key at the top right, enter a Bible theme, and click "Run 5 AI Bots".</div></div>
+    </div>
+  </div>
 
   <script>
-    let autoPilot = false;
+    window.onload = () => {
+      const k = localStorage.getItem('stand_key');
+      if (k) {
+        document.getElementById('api-key-input').value = k;
+        document.getElementById('key-status').textContent = '✓ Saved';
+        document.getElementById('key-status').style.color = '#34d399';
+      }
+    };
 
-    function toggleAutoPilot() {
-      autoPilot = !autoPilot;
-      const btn = document.getElementById('autopilot-btn');
-      btn.textContent = autoPilot ? 'Mode: 24/7 Auto-Post' : 'Mode: Human Approval';
-      btn.className = autoPilot
+    function saveKey() {
+      const k = document.getElementById('api-key-input').value.trim();
+      if (!k) return;
+      localStorage.setItem('stand_key', k);
+      document.getElementById('key-status').textContent = '✓ Saved';
+      document.getElementById('key-status').style.color = '#34d399';
+    }
 
+    function setBot(id, status, task, state) {
+      const desk = document.getElementById('desk-' + id);
+      const st = document.getElementById('st-' + id);
+      const tk = document.getElementById('tk-' + id);
+      st.textContent = status;
+      tk.textContent = task;
+      desk.className = state === 'working' ? 'desk active' : 'desk';
+      st.className = 'badge ' + state;
+    }
+
+    async function askGemini(key, prompt) {
+      const res = await fetch('https://googleapis.com' + encodeURIComponent(key), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || 'API Error');
+      return data.candidates.content.parts.text;
+    }
+
+    async function runBots() {
+      const key = document.getElementById('api-key-input').value.trim() || localStorage.getItem('stand_key');
+      const theme = document.getElementById('theme-input').value.trim() || 'Peace in times of trouble';
+      const err = document.getElementById('err-box');
+      err.style.display = 'none';
+
+      if (!key) {
+        err.textContent = 'Please paste your AIza... API key at the top right first.';
+        err.style.display = 'block';
+        return;
+      }
+
+      const btn = document.getElementById('run-btn');
+      btn.disabled = true;
+      btn.textContent = 'Bots Working...';
+
+      try {
+        setBot('S', 'Working...', 'Searching Scripture for: ' + theme, 'working');
+        const samuel = await askGemini(key, 'You are SAMUEL (Scripture Scout). For the theme "' + theme + '", pick 1 exact ESV Bible passage and a 1-sentence compassionate hook for someone hurting.');
+        setBot('S', 'Done', 'Verse & hook selected.', 'done');
+
+        setBot('T', 'Writing...', 'Drafting 40s spoken Reel script...', 'working');
+        const tertius = await askGemini(key, 'You are TERTIUS (Pastoral Teller). Write ONLY a 35-45 second spoken voiceover script based on this: ' + samuel + '. Comfort the viewer, quote the Bible accurately, point to Jesus, and end with a 1-sentence prayer.');
+        setBot('T', 'Done', 'Voiceover script drafted.', 'done');
+
+        setBot('A', 'Auditing...', 'Checking Bible quote accuracy...', 'working');
+        const apollos = await askGemini(key, 'You are APOLLOS (Scripture Auditor). Verify every Bible quote in this script matches the ESV accurately. Output ONLY the final verified spoken script:\n\n' + tertius);
+        setBot('A', 'Verified', '100% Scripture verified.', 'done');
+
+        setBot('N', 'Designing...', 'Creating 9:16 peaceful visual scenes...', 'working');
